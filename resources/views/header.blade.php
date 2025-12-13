@@ -13,12 +13,12 @@
     <div class="flex items-center gap-10 ml-auto">
       <!-- Navbar links -->
       <ul class="hidden md:flex items-center gap-10 text-[15px] font-medium text-[#1f1f1f] tracking-wide">
-        <li><a href="#" class="hover:text-green-600">Home</a></li>
+        <li><a href="home" class="hover:text-green-600">Home</a></li>
         <li class="relative">
           <button class="hover:text-green-600" onclick="toggleDropdown('aboutDropdown')">About us+</button>
           <ul id="aboutDropdown" class="absolute hidden bg-white shadow-md rounded-md mt-2 p-2 w-56 border border-gray-100 z-10">
-            <li><a class="block px-3 py-1 hover:bg-gray-50" href="#">Our vision for a just world</a></li>
-            <li><a class="block px-3 py-1 hover:bg-gray-50" href="#">Ethos</a></li>
+            <li><a class="block px-3 py-1 hover:bg-gray-50" href="vision">Our vision for a just world</a></li>
+            <li><a class="block px-3 py-1 hover:bg-gray-50" href="ethos">Ethos</a></li>
             <li><a class="block px-3 py-1 hover:bg-gray-50" href="#">Team</a></li>
             <li><a class="block px-3 py-1 hover:bg-gray-50" href="#">Supporters</a></li>
             <li><a class="block px-3 py-1 hover:bg-gray-50" href="#">Annual report & accounts</a></li>
@@ -60,14 +60,14 @@
 <!-- Mobile Navigation -->
 <div id="mobileNav" class="md:hidden px-4 pb-4 hidden">
   <!-- Home Link -->
-  <a href="#home" class="block py-1">Home</a>
+  <a href="home" class="block py-1">Home</a>
 
   <!-- About Us Dropdown -->
   <div class="relative">
     <button class="block py-1" onclick="toggleMobileDropdown('mobileAboutDropdown')">About us+</button>
     <ul id="mobileAboutDropdown" class="absolute hidden bg-white shadow-md rounded-md mt-2 p-2 w-56 border border-gray-100 z-10">
-      <li><a href="#vision" class="block px-3 py-1 hover:bg-gray-50">Our vision for a just world</a></li>
-      <li><a href="#ethos" class="block px-3 py-1 hover:bg-gray-50">Ethos</a></li>
+      <li><a href="vision" class="block px-3 py-1 hover:bg-gray-50">Our vision for a just world</a></li>
+      <li><a href="ethos" class="block px-3 py-1 hover:bg-gray-50">Ethos</a></li>
       <li><a href="#team" class="block px-3 py-1 hover:bg-gray-50">Team</a></li>
       <li><a href="#supporters" class="block px-3 py-1 hover:bg-gray-50">Supporters</a></li>
       <li><a href="#annual-report" class="block px-3 py-1 hover:bg-gray-50">Annual report & accounts</a></li>

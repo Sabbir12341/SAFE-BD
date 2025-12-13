@@ -15,6 +15,9 @@ Route::get('/home', function () {
 Route::get('/vision', function () {
     return view('about_us/vision');
 })->name('vision');
+Route::get('/ethos', function () {
+    return view('about_us/ethos');
+})->name('ethos');
 Route::resource('projects', ProjectController::class);
 Route::resource('galleries', GalleryController::class);
 Route::resource('products', ProductController::class);
