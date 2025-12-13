@@ -10,10 +10,23 @@ body {
 }
 
 /* Header Styles */
+/* Ensure header stays fixed at the top */
 header {
-  background-color: white;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); /* Shadow for header */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;  /* Ensures it stays above other content */
+  background-color: white;  /* Adjust if you want a background color */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);  /* Optional: Adds a subtle shadow */
+  transition: top 0.3s;  /* Optional: Smooth transition when header appears/disappears */
 }
+
+/* Add some margin-top to the body to prevent overlap with the fixed header */
+body {
+  margin-top: 80px;  /* Adjust based on your header height */
+}
+
 
 /* Mobile Menu Styles */
 #mobileNav {

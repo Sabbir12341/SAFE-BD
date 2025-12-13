@@ -7,12 +7,14 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\TestimonialController;
 use App\Http\Controllers\BlogController;
 Route::get('/', function () {
-    return view('index');
+    return view('home');
 })->name('home');
 Route::get('/home', function () {
-    return view('index');
+    return view('home');
 })->name('home');
-
+Route::get('/vision', function () {
+    return view('about_us/vision');
+})->name('vision');
 Route::resource('projects', ProjectController::class);
 Route::resource('galleries', GalleryController::class);
 Route::resource('products', ProductController::class);

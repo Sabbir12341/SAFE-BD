@@ -7,6 +7,25 @@
 <!-- Include CSS -->
 <link rel="stylesheet" href="{{ asset('css/style.css') }}">
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Make sure the header stays fixed at the top */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;  /* Ensure it stays on top of other elements */
+      background-color: white;  /* Optional: Background color */
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);  /* Optional: Adds subtle shadow */
+      transition: top 0.3s;  /* Optional: Smooth transition for top property */
+    }
+
+    /* Add margin to the body to prevent overlap with the fixed header */
+    body {
+      margin-top: 80px;  /* Adjust based on your header height (e.g., 80px or 100px) */
+    }
+  </style>
+  
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased custom-font">
 
@@ -14,7 +33,7 @@
 @include('header')
 
 <!-- Include Home Content -->
-@include('home')
+@include('about_us/vision_body')
 
 <!-- Include Footer -->
 @include('footer')
@@ -35,9 +54,9 @@
       .then(response => response.text())
       .then(data => document.getElementById('footer').innerHTML = data);
       
-    fetch('home.blade.php')
+    fetch('vision_body.blade.php')
       .then(response => response.text())
-      .then(data => document.getElementById('home').innerHTML = data);
+      .then(data => document.getElementById('vision_body').innerHTML = data);
   
   // Mobile Menu Toggle
 // const mobileMenuBtn = document.getElementById('mobileMenuBtn');

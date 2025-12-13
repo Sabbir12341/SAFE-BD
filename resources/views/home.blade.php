@@ -1,172 +1,97 @@
-<section class="relative w-full h-[70vh] overflow-hidden">
-  <!-- Slideshow images -->
-  <div id="slideshow" class="w-full h-full relative">
-    <img src="image/demo-house-2.jpg" alt="SAFE Housing Project"
-         class="absolute inset-0 w-full h-full object-contain opacity-100 transition-opacity duration-700">
-    <img src="image/singing.jpg" alt="Community Workshop"
-         class="absolute inset-0 w-full h-full object-contain opacity-0 transition-opacity duration-700">
-    <img src="image/4.png" alt="Tree Planting Activity"
-         class="absolute inset-0 w-full h-full object-contain opacity-0 transition-opacity duration-700">
-  </div>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SAFE Bangladesh — Nirapod Bangladesh Songstha (SBO)</title>
+<!-- Include CSS -->
+<link rel="stylesheet" href="{{ asset('css/style.css') }}">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Make sure the header stays fixed at the top */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;  /* Ensure it stays on top of other elements */
+      background-color: white;  /* Optional: Background color */
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);  /* Optional: Adds subtle shadow */
+      transition: top 0.3s;  /* Optional: Smooth transition for top property */
+    }
 
-  <!-- Slideshow controls -->
-  <div class="absolute inset-0 flex justify-between items-center px-6">
-    <button id="prev" class="text-white bg-black/40 px-4 py-2 rounded text-3xl hover:bg-black/60">‹</button>
-    <button id="next" class="text-white bg-black/40 px-4 py-2 rounded text-3xl hover:bg-black/60">›</button>
-  </div>
-</section>
+    /* Add margin to the body to prevent overlap with the fixed header */
+    body {
+      margin-top: 80px;  /* Adjust based on your header height (e.g., 80px or 100px) */
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased custom-font">
 
-<main>
-  <main class="max-w-6xl mx-auto px-3 py-12 space-y-12">
-    <!-- Your sections here (e.g., SAFE aims, Practical Workshops, etc.) -->
-     <main class="max-w-6xl mx-auto px-3 py-12 space-y-12">
+<!-- Include Header -->
+@include('header')
 
+<!-- Include Home Content -->
+@include('home_body')
 
-
-<section class="space-y-4">
-  <h2 class="text-3xl font-bold text-slate-800">SAFE aims to:</h2>
-  <p class="text-slate-700 font-medium text-[15px] tracking-wide">
-    ‘Reduce the vulnerability of low income households to environmental hazards such as flooding and strong winds’. 
-    We do this through promoting improved house building techniques and environmental initiatives such as tree planting.
-    Our building program is aimed at increasing community self reliance by creating skilled and informed local builders, craftsmen and house owners. 
-    There is no need to make major changes in building technology; this should actually be resisted since Bangladesh and many hazard prone countries are littered with failed projects aimed at fundamental change. 
-    Instead we will promote tried and tested techniques that build on existing construction practices.
-  </p>
-</section>
-
-
-<section class="space-y-4">
-  <h2 class="text-3xl font-bold text-slate-800">Practical Workshops & Environmental Work</h2>
-  <p class="text-slate-700 font-medium text-[15px] tracking-wide">
-    We show people why these techniques are important through practical workshops and use traditional song to reinforce these messages. 
-    We build demonstration houses so that people can see and experience our ideas first.
-    Our environmental work focuses on raising awareness of the importance of a diverse environment and includes tree planting initiatives with local schools and communities.
-  </p>
-</section>
+<!-- Include Footer -->
+@include('footer')
 
 
-
- <!-- Grid of Images -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-      <div class="bg-white rounded shadow-md overflow-hidden">
-        <img src="{{ asset('image/2.png') }}" 
-             alt="SAFE Housing Project" 
-             class="w-full h-64 object-cover">
-        <div class="p-4">
-          <p class="text-slate-600 text-sm">Demonstration of improved housing techniques.</p>
-        </div>
-      </div>
-
-      <div class="bg-white rounded shadow-md overflow-hidden">
-        <img src="{{ asset('image/3.png') }}"
-             alt="Community Workshop" 
-             class="w-full h-64 object-cover">
-        <div class="p-4">
-          <p class="text-slate-600 text-sm">Community workshop to demonstrate building techniques.</p>
-        </div>
-      </div>
-
-      <div class="bg-white rounded shadow-md overflow-hidden">
-        <img src="{{ asset('image/4.png') }}"
-             alt="Tree Planting Activity" 
-             class="w-full h-64 object-cover">
-        <div class="p-4">
-          <p class="text-slate-600 text-sm">Tree planting workshop with local students.</p>
-        </div>
-      </div>
-    </div>
-
-
-
-  </section>
+<!-- Include JavaScript -->
+{{-- <script src="{{ asset('js/main.js') }}"></script> --}}
 
   
- 
+  <!-- Load Header, Footer, and Home Content -->
+  <script>
+    // Load header and footer content into the page
+    fetch('header.blade.php')
+      .then(response => response.text())
+      .then(data => document.getElementById('header').innerHTML = data);
+      
+    fetch('footer.blade.php')
+      .then(response => response.text())
+      .then(data => document.getElementById('footer').innerHTML = data);
+      
+    fetch('home_body.blade.php')
+      .then(response => response.text())
+      .then(data => document.getElementById('home_body').innerHTML = data);
+  
+  // Mobile Menu Toggle
+// const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+// const mobileNav = document.getElementById('mobileNav');
 
-  <!-- Subscription & Volunteer
-  <section class="space-y-6">
-    <h2 class="text-3xl font-bold text-slate-800">Stay Updated & Get Involved</h2>
+// // Add event listener for the mobile menu button
+// mobileMenuBtn.addEventListener('click', () => {
+//   mobileNav.classList.toggle('hidden');
+// });
+  
+  // const slides = document.querySelectorAll('#slideshow img');
+  // let current = 0;
 
-    <div class="space-y-2">
-      <p>Enter your email address to subscribe to updates and news from SAFE by email.</p>
-      <input type="email" placeholder="Email Address" class="w-full border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-green-500 focus:outline-none">
-      <button class="mt-2 px-6 py-2 bg-emerald-600 text-white rounded font-semibold hover:bg-emerald-700 transition">
-        Join 45 other subscribers
-      </button>
-    </div> -->
+  // function showSlide(index) {
+  //   slides.forEach((img, i) => {
+  //     img.style.opacity = i === index ? '1' : '0';
+  //   });
+  // }
 
-   <div>
-  <h3 class="text-2xl font-semibold mt-6 mb-2 font-medium text-[15px] tracking-wide">Get Involved</h3>
-  <p class="font-medium text-[15px] tracking-wide">
-    Interested in the environment, low-cost housing, or just want to experience living in a beautiful part of Bangladesh? 
-    Come and volunteer with us – all disciplines welcome. 
-    <a href="#" class="text-green-600 hover:underline">Contact us</a>.
-  </p>
-</div>
-  <!-- </section> -->
+  // document.getElementById('next').addEventListener('click', () => {
+  //   current = (current + 1) % slides.length;
+  //   showSlide(current);
+  // });
 
+  // document.getElementById('prev').addEventListener('click', () => {
+  //   current = (current - 1 + slides.length) % slides.length;
+  //   showSlide(current);
+  // });
 
-   <section class="max-w-6xl mx-auto px-4 py-12">
-  <h2 class="text-3xl font-bold text-slate-800 mb-6">What We Are Working On</h2>
+  // // Auto slide every 5 seconds
+  // setInterval(() => {
+  //   current = (current + 1) % slides.length;
+  //   showSlide(current);
+  // }, 5000);
+  </script>
+  <script src="{{ asset('main.js') }}"></script>
 
-  <!-- Grid of work items -->
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="workGrid">
-    <div class="bg-white rounded shadow-md overflow-hidden cursor-pointer hover:shadow-lg transition" 
-         data-title="SAFE Housing Project" 
-         data-desc="Demonstration of improved housing techniques." 
-         data-img="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=60">
-      <img src="image/2.png" 
-           alt="SAFE Housing Project" 
-           class="w-full h-64 object-cover">
-      <div class="p-4">
-  <h3 class="font-medium text-[20px] tracking-wide">SAFE Housing Project</h3>
-  <p class="font-medium text-[15px] text-slate-600 mt-1 tracking-wide line-clamp-2">Demonstration of improved housing techniques.</p>
-</div>
-
-    </div>
-
-    <div class="bg-white rounded shadow-md overflow-hidden cursor-pointer hover:shadow-lg transition" 
-         data-title="Community Workshop" 
-         data-desc="Workshops for local builders and communities." 
-         data-img="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=60">
-      <img src="image/3.png" 
-           alt="Community Workshop" 
-           class="w-full h-64 object-cover">
-      <div class="p-4">
-  <h3 class="font-medium text-[20px] tracking-wide">Community Workshop</h3>
-  <p class="font-medium text-[15px] text-slate-600 mt-1 tracking-wide line-clamp-2">Workshops for local builders and communities.</p>
-</div>
-
-    </div>
-
-    <div class="bg-white rounded shadow-md overflow-hidden cursor-pointer hover:shadow-lg transition" 
-         data-title="Tree Planting Activity" 
-         data-desc="Tree planting initiatives with schools and communities." 
-         data-img="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=60">
-      <img src="image/4.png" 
-           alt="Tree Planting Activity" 
-           class="w-full h-64 object-cover">
-      <div class="p-4">
-<h3 class="font-medium text-[20px] tracking-wide">Tree Planting Activity</h3>
-<p class="font-medium text-[15px] text-slate-600 mt-1 tracking-wide line-clamp-2">Tree planting initiatives with schools and communities.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Modal for details -->
-<div id="workModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center p-4">
-  <div class="bg-white rounded shadow-lg max-w-3xl w-full overflow-auto max-h-[90vh]">
-    <header class="p-4 border-b flex justify-between items-center">
-      <h3 id="modalTitle" class="text-xl font-bold"></h3>
-      <button id="modalClose" class="px-3 py-1">Close</button>
-    </header>
-    <div class="p-4">
-      <img id="modalImage" alt="" class="w-full h-64 object-cover rounded mb-4">
-      <p id="modalDesc" class="text-slate-700"></p>
-    </div>
-  </div>
-</div>
-  </main>
-</main>
-
+</body>
+</html>
